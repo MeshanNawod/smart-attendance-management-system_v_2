@@ -1,0 +1,5 @@
+# PHP session files (contain logged-in user data)
+sessions/*
+!sessions/.gitkeep
+# Runtime status
+sys_status_*.txt

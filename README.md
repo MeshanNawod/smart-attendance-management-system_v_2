@@ -1,4 +1,13 @@
-# Sentinel Swarm V3: Multi-Modal Biometric Attendance Management System
+<div align="center">
+
+# Sentinel Swarm v2: Multi-Modal Biometric Attendance System
+
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white) ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=flat-square&logo=espressif&logoColor=white) ![Raspberry Pi](https://img.shields.io/badge/Raspberry_Pi-A22846?style=flat-square&logo=raspberrypi&logoColor=white)
+
+</div>
+
+> **This is v2.** The complete, latest system is **[smart-attendance-management-system_v_3](https://github.com/MeshanNawod/smart-attendance-management-system_v_3)**.
+
 
 An integrated, multi-modal biometric attendance and access control system developed for the **CSC2052** project. The system combines edge hardware nodes (ESP32 microcontrollers and Raspberry Pi face recognition modules) with a centralized PHP web dashboard and MySQL database backend to automate real-time attendance tracking.
 
@@ -32,28 +41,30 @@ An integrated, multi-modal biometric attendance and access control system develo
 ## 📂 Repository Structure
 
 ```text
-├── firmware/            # ESP32 and sensor integration code (C/C++)
-├── raspberry-pi/        # Python scripts for face recognition and camera nodes
-├── web-dashboard/       # PHP source files, API endpoints, and frontend assets
-├── database/            # MySQL schema definitions and migration scripts
-└── docs/                # Circuit diagrams, pinout configurations, and project reports
+├── index.php, login.php, logout.php       # entry, sign-in and sign-out
+├── students.php, teachers.php, lecture.php
+├── student_dashboard.php, teacher_dashboard.php
+├── device.php, instructions.php, export_csv.php
+├── api/                # endpoints for devices and the dashboard (RFID, face, heartbeat, OTA, logs, schedule ...)
+├── includes/           # config, database connection, auth, headers and helpers
+├── js/                 # dashboard scripts and in-browser face recognition (face-api.js)
+├── css/                # styles
+├── models/, weights/   # face-api.js model weights
+├── esp32_firmware/     # ESP32 attendance node firmware (.ino)
+└── sql/                # database migrations
+```
 
-⚙️ Getting Started
-1. Database Setup
- * Import the SQL schema located in the database/ directory into your MySQL server:
-   mysql -u root -p csc2052_attendance < database/schema.sql
+## ⚙️ Getting Started
 
- * Configure your database credentials inside the PHP configuration file (web-dashboard/config.php).
-2. Running the Web Dashboard
- * Host the web-dashboard/ directory using a local server stack (e.g., Apache/Nginx with PHP).
- * Access the dashboard via your browser to monitor real-time logs and manage enrolled users.
-3. Flashing Firmware (ESP32)
- * Open the firmware/ project in the Arduino IDE or PlatformIO.
- * Update your Wi-Fi credentials and the backend API endpoint URL in the configuration header.
- * Select your board (ESP32 Dev Module) and flash the code.
-👥 Author
- * Meshan Nawod (S/22/314)
-   Faculty of Science, University of Peradeniya
-📄 License
-This project is developed for academic purposes under the Department of Computer Science, University of Peradeniya.
+1. **Database:** create a MySQL database named `csc2052` and run the scripts in `sql/`. Set the user and password in `includes/db.php`.
+2. **Secrets:** set the `SS_HEARTBEAT_SECRET` and `SS_HARDWARE_API_KEY` environment variables (see `includes/config.php`).
+3. **Web dashboard:** serve the folder with Apache or Nginx and PHP, or run `php -S localhost:8000` for a quick test, then open `http://localhost:8000`.
+4. **ESP32:** open `esp32_firmware/esp32_firmware.ino` in the Arduino IDE, set your Wi-Fi and server address, select **ESP32 Dev Module** and upload.
 
+## 👥 Author
+
+**Meshan Nawod** (S/22/314), Faculty of Science, University of Peradeniya · [Portfolio](https://meshannawod.github.io/)
+
+## 📄 License
+
+MIT. See [LICENSE](LICENSE).
