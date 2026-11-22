@@ -67,4 +67,4 @@ An integrated, multi-modal biometric attendance and access control system develo
 
 ## 📄 License
 
-MIT. See [LICENSE](LICENSE).
+GPL-2.0-or-later. See [LICENSE](LICENSE).
